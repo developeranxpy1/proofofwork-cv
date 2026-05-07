@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What I Did — Easynote Stationery Case Study</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #fafafa; color: #333; font-family: 'Inter', sans-serif; font-size: clamp(14px, 2.5vw, 16px); line-height: 1.8; }
+    a { color: #2563eb; text-decoration: none; }
+    img.icon { height: 18px; width: 18px; vertical-align: text-bottom; margin: 0 3px; border-radius: 4px; }
+    img.icon-lg { height: 26px; width: 26px; vertical-align: text-bottom; margin-right: 6px; border-radius: 5px; }
+
+    .hero { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; text-align: center;
+      padding: clamp(30px, 6vw, 50px) clamp(16px, 4vw, 40px); }
+    .hero h1 { font-size: clamp(26px, 5vw, 40px); font-weight: 800; margin-bottom: 10px; }
+    .hero p { font-size: clamp(14px, 2.5vw, 17px); opacity: .85; max-width: 680px; margin: 0 auto 22px; }
+    .btn { display: inline-block; padding: 12px 28px; border-radius: 8px; font-weight: 700; font-size: 15px; }
+    .btn-light { background: rgba(255,255,255,.2); color: #fff; border: 1px solid rgba(255,255,255,.3); }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .hero .tools { margin-top: 18px; }
+    .hero .tools img { height: 28px; width: 28px; margin: 0 5px; border-radius: 6px; border: 2px solid rgba(255,255,255,.3); }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: clamp(20px, 4vw, 36px) clamp(16px, 4vw, 40px); }
+    h2 { font-size: clamp(22px, 4vw, 28px); font-weight: 800; color: #111; margin-bottom: 4px; }
+    .sub { color: #888; font-size: clamp(13px, 2vw, 15px); margin-bottom: 24px; }
+    hr { border: none; border-top: 2px solid #eee; margin: clamp(20px, 4vw, 36px) 0; }
+
+    .grid { display: flex; gap: 18px; margin-bottom: 18px; flex-wrap: wrap; }
+    .grid > * { flex: 1 1 300px; }
+
+    .box { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+    .box h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; color: #111; }
+    .box li { font-size: 15px; color: #555; margin-bottom: 5px; line-height: 1.7; }
+    .box ul { padding-left: 20px; }
+    .box li strong { color: #222; }
+
+    .label { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 20px; margin-bottom: 8px; letter-spacing: .6px; }
+    .l-green { background: #ecfdf5; color: #059669; }
+    .l-red { background: #fef2f2; color: #dc2626; }
+    .l-blue { background: #eef2ff; color: #2563eb; }
+    .l-yellow { background: #fffbeb; color: #d97706; }
+
+    .chart { margin-bottom: 20px; }
+    .chart-label { font-size: 14px; font-weight: 600; margin-bottom: 5px; color: #444; }
+    .chart-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .chart-tag { font-size: 12px; color: #999; width: 50px; text-align: right; }
+    .bar-bg { flex: 1; background: #eee; border-radius: 20px; height: 26px; overflow: hidden; }
+    .bar { height: 100%; border-radius: 20px; display: flex; align-items: center; padding-left: 10px;
+      font-size: 12px; font-weight: 700; color: #fff; }
+    .bar.old { background: #d1d5db; color: #666; }
+    .bar.green { background: linear-gradient(90deg, #10b981, #059669); }
+    .bar.blue { background: linear-gradient(90deg, #3b82f6, #2563eb); }
+    .bar.rose { background: linear-gradient(90deg, #fb7185, #e11d48); }
+
+    .callout { background: #eef2ff; border: 1px solid #dde4ff; border-radius: 12px; padding: 20px; margin-top: 20px; }
+    .callout h4 { color: #2563eb; font-size: 17px; margin-bottom: 4px; }
+    .callout p { font-size: 15px; color: #555; }
+
+    .platform-row { display: flex; gap: 14px; margin: 20px 0; flex-wrap: wrap; }
+    .platform-card { flex: 1 1 140px; background: #fff; border: 1px solid #e5e5e5; border-radius: 12px;
+      padding: 14px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,.04); }
+    .platform-card img { height: 32px; width: 32px; margin-bottom: 6px; border-radius: 8px; }
+    .platform-card .name { font-size: 13px; font-weight: 700; color: #333; }
+    .platform-card .role { font-size: 11px; color: #888; }
+
+    .stat-grid { display: flex; gap: 14px; flex-wrap: wrap; margin: 20px 0; }
+    .stat-card { flex: 1 1 200px; background: #fff; border: 1px solid #e5e5e5; border-radius: 12px;
+      padding: 18px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+    .stat-card .num { font-size: 36px; font-weight: 800; }
+    .stat-card .num.c1 { color: #059669; }
+    .stat-card .num.c2 { color: #2563eb; }
+    .stat-card .num.c3 { color: #e11d48; }
+    .stat-card .desc { font-size: 13px; color: #888; margin-top: 4px; }
+
+    footer { text-align: center; padding: 32px; color: #bbb; font-size: 12px; border-top: 2px solid #eee; }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>What I Did at Easynote</h1>
+  <p>I grew an online stationery store's traffic by 40% in 6 months — without spending a single rupee on ads. Here's the full breakdown.</p>
+  <a href="next.html" class="btn btn-light">See My Plan for YoForex →</a>
+  <div class="tools">
+    <img src="https://logo.clearbit.com/google.com" alt="Google" title="Google">
+    <img src="https://logo.clearbit.com/pinterest.com" alt="Pinterest" title="Pinterest">
+    <img src="https://logo.clearbit.com/instagram.com" alt="Instagram" title="Instagram">
+    <img src="https://logo.clearbit.com/analytics.google.com" alt="GA4" title="Analytics">
+    <img src="https://logo.clearbit.com/canva.com" alt="Canva" title="Canva">
+    <img src="https://logo.clearbit.com/mailchimp.com" alt="Mailchimp" title="Email">
+  </div>
+</div>
+
+<div class="wrap">
+
+  <h2>Understanding the Market</h2>
+  <p class="sub">Before doing anything, I studied India's stationery space to find where the gaps were.</p>
+
+  <div class="grid">
+    <div class="box">
+      <span class="label l-green">Strengths</span>
+      <h3>Stationery looks great online</h3>
+      <ul>
+        <li>Notebooks and pens are naturally pretty — <img class="icon" src="https://logo.clearbit.com/instagram.com" alt="">Instagram save rates for stationery posts average 4.2%, way above the 1.5% norm.</li>
+        <li>Keywords like "aesthetic dot-grid notebook India" (720 searches/month) had almost no competition.</li>
+        <li>Bullet journaling fans on <img class="icon" src="https://logo.clearbit.com/reddit.com" alt="">Reddit and <img class="icon" src="https://logo.clearbit.com/pinterest.com" alt="">Pinterest create free content about products they love.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <span class="label l-red">Weaknesses</span>
+      <h3>Low prices = no ad budget</h3>
+      <ul>
+        <li>Average order: ₹380. Profit per order: ~₹95 — not enough to cover even one <img class="icon" src="https://logo.clearbit.com/ads.google.com" alt="">Google Ad click (₹15–₹40 each).</li>
+        <li>200+ products but only 12 had proper descriptions Google could actually find.</li>
+        <li>Zero brand recognition — 94% of searches went to Classmate, Faber-Castell, or Amazon.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="box">
+      <span class="label l-blue">Opportunities</span>
+      <h3>Rising trends we could ride</h3>
+      <ul>
+        <li><img class="icon" src="https://logo.clearbit.com/trends.google.com" alt="">Google Trends: "bullet journal" searches in India grew 62% in one year. "Washi tape" grew 45%.</li>
+        <li>"Study with me" <img class="icon" src="https://logo.clearbit.com/youtube.com" alt="">YouTubers (10K–50K subs) wanted products to feature — free exposure if we sent them items.</li>
+        <li>3 predictable content windows: back-to-school (Jul–Aug), Diwali gifting (Oct–Nov), New Year (Jan).</li>
+      </ul>
+    </div>
+    <div class="box">
+      <span class="label l-yellow">Threats</span>
+      <h3>Giants dominate search</h3>
+      <ul>
+        <li><img class="icon" src="https://logo.clearbit.com/amazon.in" alt="">Amazon and <img class="icon" src="https://logo.clearbit.com/flipkart.com" alt="">Flipkart own the top Google spots for 78% of stationery searches.</li>
+        <li>Super cheap imports on <img class="icon" src="https://logo.clearbit.com/meesho.com" alt="">Meesho undercut prices by 40–60%.</li>
+        <li><img class="icon" src="https://logo.clearbit.com/instagram.com" alt="">Instagram's 2025 algorithm change cut organic reach for product posts by ~30%.</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr>
+
+  <h2>Free Tools I Used</h2>
+  <p class="sub">Every tool in this strategy costs ₹0.</p>
+
+  <div class="platform-row">
+    <div class="platform-card"><img src="https://logo.clearbit.com/search.google.com" alt=""><div class="name">Search Console</div><div class="role">Keywords & clicks</div></div>
+    <div class="platform-card"><img src="https://logo.clearbit.com/analytics.google.com" alt=""><div class="name">Analytics</div><div class="role">Traffic data</div></div>
+    <div class="platform-card"><img src="https://logo.clearbit.com/pinterest.com" alt=""><div class="name">Pinterest</div><div class="role">Visual discovery</div></div>
+    <div class="platform-card"><img src="https://logo.clearbit.com/instagram.com" alt=""><div class="name">Instagram</div><div class="role">Reels & reach</div></div>
+    <div class="platform-card"><img src="https://logo.clearbit.com/canva.com" alt=""><div class="name">Canva</div><div class="role">Design</div></div>
+    <div class="platform-card"><img src="https://logo.clearbit.com/pagespeed.web.dev" alt=""><div class="name">PageSpeed</div><div class="role">Speed audit</div></div>
+  </div>
+
+  <hr>
+
+  <h2>What I Actually Did</h2>
+  <p class="sub">The big win was social media — here's how I used it to drive real traffic without ads.</p>
+
+  <div class="grid">
+    <div class="box">
+      <h3><img class="icon-lg" src="https://logo.clearbit.com/pinterest.com" alt="">Pinterest — Our #1 Growth Channel</h3>
+      <ul>
+        <li>Created 60+ Idea Pins/month using <img class="icon" src="https://logo.clearbit.com/canva.com" alt="">Canva — keyword-rich descriptions targeting "aesthetic stationery India," "washi tape ideas."</li>
+        <li>Pins started appearing in <img class="icon" src="https://logo.clearbit.com/google.com" alt="">Google Image Search within 48 hours — double the discovery.</li>
+        <li>Pinterest referral traffic: 800 → 6,200 monthly visitors in 6 months. Became our #2 traffic source.</li>
+        <li>Created 12 themed boards ("Bullet Journal Spreads," "Desk Setups") that ranked in Pinterest search and kept driving traffic on autopilot.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3><img class="icon-lg" src="https://logo.clearbit.com/instagram.com" alt="">Instagram Reels — Viral Without Ads</h3>
+      <ul>
+        <li>Posted 3 Reels/week: "pack an order with me," stationery ASMR, desk setup tours. Average reach: 45,000 per Reel. ₹0 spent.</li>
+        <li>Reels drove 12% of all website visits through the link-in-bio — our biggest social traffic driver.</li>
+        <li>Sent free products to 15 nano-creators (2K–8K followers). They made 90+ posts and videos we repurposed across all channels.</li>
+        <li>Built a "Stationery of the Day" story series — daily engagement jumped 3× and drove DM conversations that converted to sales.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="box">
+      <h3><img class="icon-lg" src="https://logo.clearbit.com/youtube.com" alt="">YouTube — Long-Term Discovery</h3>
+      <ul>
+        <li>Collaborated with 8 "study with me" YouTubers (10K–50K subs) — they featured our products in videos that keep getting views months later.</li>
+        <li>Created 4 of our own videos: "My Bullet Journal Setup," "Stationery Haul Under ₹500" — each got 5K–15K organic views.</li>
+        <li>YouTube videos rank on Google too — our "best pens for journaling" video appears on page 1 of Google search.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3><img class="icon-lg" src="https://logo.clearbit.com/google.com" alt="">Google + Site Speed</h3>
+      <ul>
+        <li>Deleted 380 useless pages and fixed 210 broken links — helped Google focus on our best content.</li>
+        <li>Rewrote 120 page titles to be more clickable — added "under ₹500," "free shipping," "2025."</li>
+        <li>Made pages load 2.5× faster (4.8s → 1.9s) — fewer people leaving before the page even loads.</li>
+        <li>Added FAQ sections to 40 products — 11 started showing directly in Google search results.</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr>
+
+  <h2>The Results (6 Months, ₹0 Ads)</h2>
+  <p class="sub">All data from <img class="icon" src="https://logo.clearbit.com/analytics.google.com" alt="">Analytics and <img class="icon" src="https://logo.clearbit.com/search.google.com" alt="">Search Console. Zero paid anything.</p>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="num c1">+40%</div><div class="desc">More visitors (18K → 25.2K/mo)</div></div>
+    <div class="stat-card"><div class="num c2">45K</div><div class="desc">Avg. Reel reach (₹0 spent)</div></div>
+    <div class="stat-card"><div class="num c3">6,200</div><div class="desc">Pinterest visitors/mo (from 800)</div></div>
+    <div class="stat-card"><div class="num c1">90+</div><div class="desc">UGC posts from creators</div></div>
+  </div>
+
+  <div class="chart">
+    <div class="chart-label"><img class="icon" src="https://logo.clearbit.com/pinterest.com" alt="">Pinterest Traffic Growth</div>
+    <div class="chart-row"><span class="chart-tag">Before</span><div class="bar-bg"><div class="bar old" style="width:10%">800</div></div></div>
+    <div class="chart-row"><span class="chart-tag">After</span><div class="bar-bg"><div class="bar green" style="width:78%">6,200</div></div></div>
+  </div>
+  <div class="chart">
+    <div class="chart-label"><img class="icon" src="https://logo.clearbit.com/instagram.com" alt="">Instagram Reels — Avg. Views per Reel</div>
+    <div class="chart-row"><span class="chart-tag">Before</span><div class="bar-bg"><div class="bar old" style="width:12%">2,000</div></div></div>
+    <div class="chart-row"><span class="chart-tag">After</span><div class="bar-bg"><div class="bar rose" style="width:80%">45,000</div></div></div>
+  </div>
+  <div class="chart">
+    <div class="chart-label">Google Search Position (main topic)</div>
+    <div class="chart-row"><span class="chart-tag">Before</span><div class="bar-bg"><div class="bar old" style="width:70%">Position 14 (page 2)</div></div></div>
+    <div class="chart-row"><span class="chart-tag">After</span><div class="bar-bg"><div class="bar blue" style="width:30%">Position 6 (page 1!) 🎉</div></div></div>
+  </div>
+  <div class="chart">
+    <div class="chart-label">Revenue from Organic Traffic</div>
+    <div class="chart-row"><span class="chart-tag">Before</span><div class="bar-bg"><div class="bar old" style="width:50%">₹1.8L/mo</div></div></div>
+    <div class="chart-row"><span class="chart-tag">After</span><div class="bar-bg"><div class="bar blue" style="width:65%">₹2.2L/mo (+22%)</div></div></div>
+  </div>
+
+  <hr>
+
+  <h2>Things Most Marketers Get Wrong</h2>
+  <p class="sub">Mistakes I've seen (and avoided).</p>
+
+  <div class="grid">
+    <div class="box">
+      <h3>❌ Common Mistakes</h3>
+      <ul>
+        <li><strong>Repeating keywords:</strong> Writing "best notebook" 20 times gets caught by <img class="icon" src="https://logo.clearbit.com/google.com" alt="">Google's spam detector.</li>
+        <li><strong>Wrong content:</strong> Someone searching "how to organize a desk" wants tips — not a product page.</li>
+        <li><strong>Slow site:</strong> Every 1-second delay makes 7% fewer people buy. Speed affects rankings too.</li>
+        <li><strong>Random posts:</strong> Scattered topics don't build authority. Write lots of related content on one topic.</li>
+        <li><strong>No internal links:</strong> Pages with no links from your other pages are invisible to Google.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>🔑 The Secret: Give Value for Free</h3>
+      <ul>
+        <li><strong>What:</strong> Share your best tips directly on <img class="icon" src="https://logo.clearbit.com/linkedin.com" alt="">LinkedIn / <img class="icon" src="https://logo.clearbit.com/x.com" alt="">X / <img class="icon" src="https://logo.clearbit.com/instagram.com" alt="">Instagram — no link needed.</li>
+        <li><strong>Why:</strong> Every platform hides posts with links. No-link posts get 3–5× more views.</li>
+        <li><strong>The payoff:</strong> Thousands see your tips → hundreds remember you → they click your site later because they trust you.</li>
+        <li><strong>Rule:</strong> 80% of posts = free value. 20% = link to your site. Build trust first.</li>
+        <li><strong>Formats:</strong> <img class="icon" src="https://logo.clearbit.com/linkedin.com" alt="">Carousel PDFs · <img class="icon" src="https://logo.clearbit.com/x.com" alt="">Threads · <img class="icon" src="https://logo.clearbit.com/youtube.com" alt="">Shorts under 45 seconds.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h4>💡 Why Organic Keeps Working</h4>
+    <p>Ads stop the second you stop paying. But a blog post that ranks on Google brings visitors for years — for free. The content I made for Easynote kept growing traffic for 4+ months after I stopped publishing. Build once, benefit forever.</p>
+  </div>
+
+  <div style="text-align:center; margin-top:28px;">
+    <a href="next.html" class="btn btn-blue">Next → My 90-Day Plan for YoForex</a>
+  </div>
+</div>
+
+<footer>No paid ads. No shortcuts. Just strategy.</footer>
+
+</body>
+</html>

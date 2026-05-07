@@ -1,0 +1,297 @@
+kk<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Plan for YoForex — 90-Day Growth Roadmap</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #fafafa; color: #333; font-family: 'Inter', sans-serif; font-size: clamp(14px, 2.5vw, 16px); line-height: 1.8; }
+    a { color: #4f46e5; text-decoration: none; }
+    img.icon { height: 18px; width: 18px; vertical-align: text-bottom; margin: 0 3px; border-radius: 4px; }
+
+    .hero { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; text-align: center; padding: clamp(30px, 6vw, 50px) clamp(16px, 4vw, 40px); }
+    .hero h1 { font-size: clamp(24px, 5vw, 38px); font-weight: 800; margin-bottom: 10px; }
+    .hero p { font-size: clamp(14px, 2.5vw, 17px); opacity: .85; max-width: 600px; margin: 0 auto 22px; }
+    .btn { display: inline-block; padding: 12px 28px; background: rgba(255,255,255,.2); color: #fff; border-radius: 8px; font-weight: 700; font-size: 15px; border: 1px solid rgba(255,255,255,.3); }
+    .hero .tools { margin-top: 18px; }
+    .hero .tools img { height: 28px; width: 28px; margin: 0 5px; border-radius: 6px; border: 2px solid rgba(255,255,255,.3); }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: clamp(20px, 4vw, 36px) clamp(16px, 4vw, 40px); }
+    h2 { font-size: clamp(20px, 4vw, 28px); font-weight: 800; color: #111; margin-bottom: 4px; }
+    .sub { color: #888; font-size: clamp(13px, 2vw, 15px); margin-bottom: 24px; }
+    hr { border: none; border-top: 2px solid #eee; margin: clamp(20px, 4vw, 36px) 0; }
+
+    .grid { display: flex; gap: 18px; margin-bottom: 18px; flex-wrap: wrap; }
+    .grid > * { flex: 1 1 300px; }
+
+    .box { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+    .box h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; color: #111; }
+    .box li { font-size: 15px; color: #555; margin-bottom: 5px; line-height: 1.7; }
+    .box ul { padding-left: 20px; }
+    .box li strong { color: #222; }
+
+    .label { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; margin-bottom: 8px; letter-spacing: .6px; }
+    .l-green { background: #ecfdf5; color: #059669; }
+    .l-red { background: #fef2f2; color: #dc2626; }
+    .l-blue { background: #eef2ff; color: #4f46e5; }
+    .l-yellow { background: #fffbeb; color: #d97706; }
+
+    .phase { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 20px; margin-bottom: 14px; border-left: 4px solid #4f46e5; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+    .phase.p2 { border-left-color: #059669; }
+    .phase.p3 { border-left-color: #e11d48; }
+    .phase h3 { font-size: 18px; font-weight: 700; color: #111; margin-bottom: 2px; }
+    .phase .days { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #4f46e5; margin-bottom: 8px; }
+    .phase.p2 .days { color: #059669; }
+    .phase.p3 .days { color: #e11d48; }
+    .phase ul { padding-left: 20px; }
+    .phase li { font-size: 15px; color: #555; margin-bottom: 4px; line-height: 1.7; }
+
+    .tool-strip { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+    .tool-pill { display: flex; align-items: center; gap: 5px; background: #fff; border: 1px solid #e5e5e5; border-radius: 20px; padding: 6px 12px; font-size: 12px; font-weight: 600; color: #555; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
+    .tool-pill img { height: 16px; width: 16px; border-radius: 3px; }
+
+    .chart { margin-bottom: 18px; }
+    .chart-label { font-size: 14px; font-weight: 600; margin-bottom: 5px; color: #444; }
+    .chart-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .chart-tag { font-size: 12px; color: #999; width: 40px; text-align: right; }
+    .bar-bg { flex: 1; background: #eee; border-radius: 20px; height: 24px; overflow: hidden; }
+    .bar { height: 100%; border-radius: 20px; display: flex; align-items: center; padding-left: 10px; font-size: 12px; font-weight: 700; color: #fff; }
+    .bar.old { background: #d1d5db; color: #666; }
+    .bar.green { background: linear-gradient(90deg, #10b981, #059669); }
+    .bar.purple { background: linear-gradient(90deg, #8b5cf6, #6d28d9); }
+    .bar.rose { background: linear-gradient(90deg, #fb7185, #e11d48); }
+
+    .callout { background: #eef2ff; border: 1px solid #dde4ff; border-radius: 12px; padding: 20px; margin-top: 20px; }
+    .callout h4 { color: #4f46e5; font-size: 17px; margin-bottom: 4px; }
+    .callout p { font-size: 15px; color: #555; }
+
+    .platform-row { display: flex; gap: 14px; margin: 20px 0; flex-wrap: wrap; }
+    .platform-card { flex: 1 1 140px; background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 14px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,.04); }
+    .platform-card img { height: 32px; width: 32px; margin-bottom: 6px; border-radius: 8px; }
+    .platform-card .name { font-size: 13px; font-weight: 700; color: #333; }
+    .platform-card .role { font-size: 11px; color: #888; }
+
+    footer { text-align: center; padding: 32px; color: #bbb; font-size: 12px; border-top: 2px solid #eee; }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>My Plan for YoForex</h1>
+  <p>A 90-day roadmap to grow a forex education site using only free tools and organic strategies.</p>
+  <a href="past.html" class="btn">← See What I Did at Easynote</a>
+  <div class="tools">
+    <img src="https://logo.clearbit.com/google.com" alt="Google">
+    <img src="https://logo.clearbit.com/youtube.com" alt="YouTube">
+    <img src="https://logo.clearbit.com/telegram.org" alt="Telegram">
+    <img src="https://logo.clearbit.com/linkedin.com" alt="LinkedIn">
+    <img src="https://logo.clearbit.com/ahrefs.com" alt="Ahrefs">
+  </div>
+</div>
+
+<div class="wrap">
+
+  <h2>The Market</h2>
+  <p class="sub">Forex education is a high-reward, high-trust niche.</p>
+
+  <div class="grid">
+    <div class="box">
+      <span class="label l-green">Strengths</span>
+      <h3>High-intent audience</h3>
+      <ul>
+        <li>"Best forex strategy for beginners" converts 3–5× better than general finance queries.</li>
+        <li>Forex concepts are evergreen — guides get traffic for years.</li>
+        <li>Audience lives on <img class="icon" src="https://logo.clearbit.com/youtube.com" alt="">YouTube and <img class="icon" src="https://logo.clearbit.com/telegram.org" alt="">Telegram.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <span class="label l-red">Weaknesses</span>
+      <h3>Trust is the barrier</h3>
+      <ul>
+        <li><img class="icon" src="https://logo.clearbit.com/google.com" alt="">Google is extra careful with money topics — your site gets judged harder.</li>
+        <li>Forex niche is full of scams — new sites start at zero trust.</li>
+        <li>RBI/SEBI disclaimers mandatory, adding friction.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="box">
+      <span class="label l-blue">Opportunities</span>
+      <h3>Demand > Supply</h3>
+      <ul>
+        <li><img class="icon" src="https://logo.clearbit.com/youtube.com" alt="">"Forex for beginners" grew 45% YoY in India — most results are poor.</li>
+        <li><img class="icon" src="https://logo.clearbit.com/telegram.org" alt="">Telegram channels 50K+ members prove demand.</li>
+        <li>200+ unanswered questions on <img class="icon" src="https://logo.clearbit.com/answerthepublic.com" alt="">AnswerThePublic.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <span class="label l-yellow">Threats</span>
+      <h3>Regulations + giants</h3>
+      <ul>
+        <li>RBI restricts forex — content must be educational only.</li>
+        <li>Google March 2025 update crushed unverified sites.</li>
+        <li>Big sites like BabyPips and Investopedia already own the top spots on Google.</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr>
+
+  <h2>Making Google Trust Us (E-A-T)</h2>
+  <p class="sub">Expertise, Authority, Trust — Google's quality framework for finance sites.</p>
+
+  <div class="grid">
+    <div class="box">
+      <h3>🎓 Expertise</h3>
+      <ul>
+        <li>Named authors + credentials, <img class="icon" src="https://logo.clearbit.com/linkedin.com" alt="">LinkedIn linked.</li>
+        <li>"How We Write" methodology page.</li>
+        <li>3,000+ word cornerstone guides on core topics.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>🏛️ Authority</h3>
+      <ul>
+        <li>Get mentioned on big finance websites — this tells Google you're legit.</li>
+        <li><img class="icon" src="https://logo.clearbit.com/youtube.com" alt="">YouTube helps Google connect your name to your topic.</li>
+        <li>Apply to <img class="icon" src="https://logo.clearbit.com/news.google.com" alt="">Google News — approved sites rank higher.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="box">
+      <h3>🛡️ Trust</h3>
+      <ul>
+        <li>RBI/SEBI disclaimers on every page.</li>
+        <li>Real About page — team photos, contact info.</li>
+        <li>SSL, privacy policy, editorial standards.</li>
+      </ul>
+    </div>
+    <div class="box" style="background:transparent;border:none;box-shadow:none;"></div>
+  </div>
+
+  <hr>
+
+  <h2>Free Tools I'll Use</h2>
+  <p class="sub">Every tool in this strategy costs ₹0.</p>
+
+  <div class="platform-row">
+    <div class="platform-card"><img src="https://logo.clearbit.com/search.google.com" alt=""><div class="name">Search Console</div><div class="role">Keywords & clicks</div></div>
+    <div class="platform-card"><img src="https://logo.clearbit.com/analytics.google.com" alt=""><div class="name">Google Analytics</div><div class="role">Traffic data</div></div>
+    <div class="platform-card"><img src="https://logo.clearbit.com/ahrefs.com" alt=""><div class="name">Ahrefs Free</div><div class="role">Backlink audit</div></div>
+    <div class="platform-card"><img src="https://logo.clearbit.com/answerthepublic.com" alt=""><div class="name">AnswerThePublic</div><div class="role">Content ideas</div></div>
+    <div class="platform-card"><img src="https://logo.clearbit.com/canva.com" alt=""><div class="name">Canva</div><div class="role">Design</div></div>
+    <div class="platform-card"><img src="https://logo.clearbit.com/pagespeed.web.dev" alt=""><div class="name">PageSpeed</div><div class="role">Speed audit</div></div>
+  </div>
+
+  <hr>
+
+  <h2>The 90-Day Plan</h2>
+  <p class="sub">What to do each month. ₹0 ad spend.</p>
+
+  <div class="phase">
+    <div class="days">MONTH 1 — FOUNDATION</div>
+    <h3>Research + Setup</h3>
+    <ul>
+      <li>Competitor backlink audit via <img class="icon" src="https://logo.clearbit.com/ahrefs.com" alt="">Ahrefs Free on top 5 forex sites.</li>
+      <li>Find 150+ questions people ask about forex using <img class="icon" src="https://logo.clearbit.com/answerthepublic.com" alt="">AnswerThePublic — group them into 8 topics.</li>
+      <li>Set up the basics: help Google find your pages, track your visitors with <img class="icon" src="https://logo.clearbit.com/search.google.com" alt="">Search Console and <img class="icon" src="https://logo.clearbit.com/analytics.google.com" alt="">Analytics.</li>
+      <li>Publish 4 cornerstone guides (3K+ words each).</li>
+      <li>Launch <img class="icon" src="https://logo.clearbit.com/telegram.org" alt="">Telegram + <img class="icon" src="https://logo.clearbit.com/youtube.com" alt="">YouTube channels.</li>
+    </ul>
+  </div>
+
+  <div class="phase p2">
+    <div class="days">MONTH 2 — CONTENT VELOCITY</div>
+    <h3>Publish + Distribute</h3>
+    <ul>
+      <li>12 supporting articles linked to the 4 cornerstone guides.</li>
+      <li><img class="icon" src="https://logo.clearbit.com/youtube.com" alt="">YouTube: 2 videos/week — "Forex in 5 Min" format.</li>
+      <li><img class="icon" src="https://logo.clearbit.com/linkedin.com" alt="">LinkedIn: 3 carousels/week (zero-click, no links).</li>
+      <li><img class="icon" src="https://logo.clearbit.com/telegram.org" alt="">Telegram: daily commentary + weekly Q&A.</li>
+      <li>Find searches where people see your site but don't click — fix those titles in <img class="icon" src="https://logo.clearbit.com/search.google.com" alt="">Search Console.</li>
+    </ul>
+  </div>
+
+  <div class="phase p3">
+    <div class="days">MONTH 3 — OPTIMIZE + SCALE</div>
+    <h3>Authority Building</h3>
+    <ul>
+      <li>Complete all 8 clusters — 25+ interlinked pages.</li>
+      <li>Double down on best <img class="icon" src="https://logo.clearbit.com/youtube.com" alt="">YouTube formats. Top videos → blog posts.</li>
+      <li>Apply to <img class="icon" src="https://logo.clearbit.com/news.google.com" alt="">Google News and finance websites that list resources.</li>
+      <li>Add FAQ sections to top 20 pages using questions people actually ask on Google.</li>
+      <li>Second backlink analysis — pursue top 5 opportunities.</li>
+    </ul>
+  </div>
+
+  <hr>
+
+  <h2>90-Day Targets</h2>
+  <p class="sub">Realistic goals for a new site with zero budget.</p>
+
+  <div class="grid">
+    <div class="box" style="text-align:center;">
+      <div style="font-size:36px;font-weight:800;color:#059669;">25+</div>
+      <div style="font-size:13px;color:#888;">Pages indexed</div>
+    </div>
+    <div class="box" style="text-align:center;">
+      <div style="font-size:36px;font-weight:800;color:#4f46e5;">8–12K</div>
+      <div style="font-size:13px;color:#888;">Google impressions/mo</div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="box" style="text-align:center;">
+      <div style="font-size:36px;font-weight:800;color:#e11d48;">150–250</div>
+      <div style="font-size:13px;color:#888;"><img class="icon" src="https://logo.clearbit.com/youtube.com" alt="">YouTube subs</div>
+    </div>
+    <div class="box" style="text-align:center;">
+      <div style="font-size:36px;font-weight:800;color:#059669;">400–600</div>
+      <div style="font-size:13px;color:#888;"><img class="icon" src="https://logo.clearbit.com/telegram.org" alt="">Telegram members</div>
+    </div>
+  </div>
+
+  <hr>
+
+  <h2>Mistakes to Avoid</h2>
+  <p class="sub">What most marketers get wrong.</p>
+
+  <div class="grid">
+    <div class="box">
+      <h3>❌ Don't Do This</h3>
+      <ul>
+        <li><strong>Repeating keywords</strong> — Google's spam detector catches this and punishes you.</li>
+        <li><strong>Intent mismatch</strong> — "what is forex" needs an explainer, not a signup.</li>
+        <li><strong>Slow site</strong> — 3s+ load = 53% leave.</li>
+        <li><strong>Random articles</strong> — clusters build authority 3× faster.</li>
+        <li><strong>No author bio</strong> — Google needs to see who wrote it.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>🔑 Zero-Click Content</h3>
+      <ul>
+        <li><strong>What:</strong> Best tips on <img class="icon" src="https://logo.clearbit.com/linkedin.com" alt="">LinkedIn / <img class="icon" src="https://logo.clearbit.com/x.com" alt="">X — no link.</li>
+        <li><strong>Why:</strong> No-link posts get 3–5× more reach.</li>
+        <li><strong>Payoff:</strong> Thousands see you → they click your site later.</li>
+        <li><strong>Rule:</strong> 80% value, 20% promotion.</li>
+        <li><strong>Formats:</strong> Carousels · Threads · Shorts (45s).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h4>💡 Organic Compounds</h4>
+    <p>Ads stop when you stop paying. A blog post ranking on Google brings visitors for years — free. Build once, benefit forever.</p>
+  </div>
+
+  <div style="text-align:center; margin-top:28px;">
+    <a href="past.html" class="btn" style="background:#4f46e5;border:none;">← Back to Easynote Case Study</a>
+  </div>
+</div>
+
+<footer>Mobile View · Zero budget · Free tools only</footer>
+
+</body>
+</html>
